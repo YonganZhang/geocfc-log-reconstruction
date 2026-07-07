@@ -1,0 +1,27 @@
+{
+  "model": "lnn",
+  "n_params": 87524,
+  "config": {
+    "seq_len": 64,
+    "epochs": 12,
+    "lr": 0.001,
+    "bs": 512,
+    "val_well_frac": 0.1,
+    "seed": 42,
+    "augment": true,
+    "class_weight": true,
+    "tag": "v2"
+  },
+  "val_best_penalty": -1.3166714374314203,
+  "blind": {
+    "penalty": -0.9016979582832912,
+    "accuracy": 0.6586926150150739,
+    "f1_weighted": 0.6886101920142885
+  },
+  "leaderboard": {
+    "penalty": -1.2952056497009927,
+    "accuracy": 0.5543403564692293,
+    "f1_weighted": 0.6023197386314244
+  },
+  "duration_min": 24.542181034882862
+}

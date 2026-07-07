@@ -1,0 +1,25 @@
+{
+  "model": "transformer",
+  "n_params": 599564,
+  "config": {
+    "seq_len": 64,
+    "epochs": 8,
+    "lr": 0.001,
+    "batch_size": 512,
+    "val_well_frac": 0.1,
+    "seed": 42,
+    "quick": false
+  },
+  "val_best_penalty": -1.261518415151949,
+  "blind": {
+    "penalty": -0.9878918600946102,
+    "accuracy": 0.6592236737828542,
+    "f1_weighted": 0.6404149725818027
+  },
+  "leaderboard": {
+    "penalty": -0.9394583510008334,
+    "accuracy": 0.6532832307399881,
+    "f1_weighted": 0.6586355579303853
+  },
+  "duration_min": 5.0416532278060915
+}

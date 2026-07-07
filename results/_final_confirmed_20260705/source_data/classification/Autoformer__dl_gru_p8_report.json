@@ -1,0 +1,27 @@
+{
+  "model": "gru",
+  "n_params": 485540,
+  "config": {
+    "seq_len": 64,
+    "epochs": 12,
+    "lr": 0.001,
+    "bs": 512,
+    "val_well_frac": 0.1,
+    "seed": 42,
+    "augment": true,
+    "class_weight": true,
+    "tag": "p8"
+  },
+  "val_best_penalty": -1.056597172526756,
+  "blind": {
+    "penalty": -0.7889000547399038,
+    "accuracy": 0.7039960129741742,
+    "f1_weighted": 0.7050237061902245
+  },
+  "leaderboard": {
+    "penalty": -0.8772964703990175,
+    "accuracy": 0.6572821780006726,
+    "f1_weighted": 0.6785457153866119
+  },
+  "duration_min": 12.100641218821208
+}

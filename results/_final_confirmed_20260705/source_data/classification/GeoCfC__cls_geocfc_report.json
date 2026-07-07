@@ -1,0 +1,15 @@
+{
+  "model": "GeoCfC",
+  "n_params": 103000,
+  "blind": {
+    "penalty": -0.7357298381496279,
+    "accuracy": 0.7049927694306233,
+    "f1_weighted": 0.7288413998296615
+  },
+  "leaderboard": {
+    "penalty": -0.8906476174462299,
+    "accuracy": 0.6803108505256386,
+    "f1_weighted": 0.7020311286251313
+  },
+  "task": "cls"
+}

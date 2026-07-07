@@ -1,0 +1,25 @@
+{
+  "model": "lstm",
+  "n_params": 554508,
+  "config": {
+    "seq_len": 64,
+    "epochs": 8,
+    "lr": 0.001,
+    "batch_size": 512,
+    "val_well_frac": 0.1,
+    "seed": 42,
+    "quick": false
+  },
+  "val_best_penalty": -1.2623741710796241,
+  "blind": {
+    "penalty": -1.0331840241182382,
+    "accuracy": 0.6388473573698702,
+    "f1_weighted": 0.6230550159560158
+  },
+  "leaderboard": {
+    "penalty": -1.0202844223824075,
+    "accuracy": 0.6315924144283772,
+    "f1_weighted": 0.6348720825238602
+  },
+  "duration_min": 4.044608020782471
+}

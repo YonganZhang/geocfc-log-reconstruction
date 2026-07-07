@@ -1,0 +1,25 @@
+{
+  "model": "informer",
+  "n_params": 599564,
+  "config": {
+    "seq_len": 64,
+    "epochs": 8,
+    "lr": 0.001,
+    "batch_size": 512,
+    "val_well_frac": 0.1,
+    "seed": 42,
+    "quick": false
+  },
+  "val_best_penalty": -1.261470707504413,
+  "blind": {
+    "penalty": -0.9534424863354494,
+    "accuracy": 0.6642401366046553,
+    "f1_weighted": 0.6493740787367214
+  },
+  "leaderboard": {
+    "penalty": -0.8777670960478412,
+    "accuracy": 0.6799306946617344,
+    "f1_weighted": 0.679164428586819
+  },
+  "duration_min": 4.272922726472219
+}

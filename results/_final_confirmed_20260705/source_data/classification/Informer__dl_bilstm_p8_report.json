@@ -1,0 +1,27 @@
+{
+  "model": "bilstm",
+  "n_params": 642212,
+  "config": {
+    "seq_len": 64,
+    "epochs": 12,
+    "lr": 0.001,
+    "bs": 512,
+    "val_well_frac": 0.1,
+    "seed": 42,
+    "augment": true,
+    "class_weight": true,
+    "tag": "p8"
+  },
+  "val_best_penalty": -1.0596176629613727,
+  "blind": {
+    "penalty": -0.8401533534318651,
+    "accuracy": 0.6910463491752249,
+    "f1_weighted": 0.6951556044001959
+  },
+  "leaderboard": {
+    "penalty": -0.9810022590031143,
+    "accuracy": 0.6170806953928033,
+    "f1_weighted": 0.6411916507890336
+  },
+  "duration_min": 11.185861543814342
+}

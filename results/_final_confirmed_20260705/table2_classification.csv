@@ -1,0 +1,11 @@
+rank,model,accuracy,params
+1,GeoCfC (full model),0.7050,103000
+2,Autoformer,0.7040,605000
+3,Informer,0.6910,603000
+4,GeoCfC-T,0.6717,95000
+5,GRU,0.6696,486000
+6,Transformer,0.6642,601000
+7,BiLSTM,0.6592,642000
+8,LNN (plain),0.6587,88000
+9,RNN,0.6522,76000
+10,LSTM,0.6388,555000
