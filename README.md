@@ -60,12 +60,12 @@ The figure scripts read the confirmed tables and write outputs to `figures/`.
 
 ```bash
 mkdir -p figures
-python code/figs/fig3_pareto.py
-python code/figs/fig4_recon_curves.py
-python code/figs/fig5_per_group.py
-python code/figs/fig6_dissociation.py
-python code/figs/fig7_engineering.py
-python code/figs/figS3_confusion.py
+python3 code/figs/fig3_pareto.py
+python3 code/figs/fig4_recon_curves.py
+python3 code/figs/fig5_per_group.py
+python3 code/figs/fig6_dissociation.py
+python3 code/figs/fig7_engineering.py
+python3 code/figs/figS3_confusion.py
 ```
 
 ## Train Models
@@ -73,13 +73,13 @@ python code/figs/figS3_confusion.py
 Example reconstruction run:
 
 ```bash
-python -m code.train_recon lnn_ultra --target DTC --seq-len 64 --epochs 12 --lr 1e-3 --batch-size 512
+python3 -m code.train_recon lnn_ultra --target DTC --seq-len 64 --epochs 12 --lr 1e-3 --batch-size 512
 ```
 
 Example auxiliary classification run:
 
 ```bash
-python -m code.train_dl lnn_ultra --seq-len 64 --epochs 10 --lr 1e-3 --batch-size 512
+python3 -m code.train_dl lnn_ultra --seq-len 64 --epochs 10 --lr 1e-3 --batch-size 512
 ```
 
 Training requires the FORCE 2020 dataset files described above. The confirmed manuscript numbers should be read from the locked source-of-truth tables rather than from deprecated legacy reports.
