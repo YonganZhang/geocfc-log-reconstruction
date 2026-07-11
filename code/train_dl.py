@@ -204,7 +204,7 @@ def run(model_name: str, seq_len: int = 64, epochs: int = 10, lr: float = 1e-3,
     bm = evaluate(model, blind_wells, seq_len, A, device)
     lm = evaluate(model, lb_wells, seq_len, A, device)
 
-    # 保存 blind/lb 预测概率(用于 ensemble)
+    # 保存 blind/lb 预测概率，供离线评价与误差分析。
     if save_preds:
         from torch.utils.data import DataLoader as _DL
         def _pred_proba(wells):

@@ -30,9 +30,5 @@ figures/*
 *.pth
 *.ckpt
 *.npz
-!results/_final_confirmed_20260705/source_data/geocfc_npz/
-!results/_final_confirmed_20260705/source_data/geocfc_npz/preds_recon_DTC_lnn_v3a_pro_fold0.npz
-!results/_final_confirmed_20260705/source_data/geocfc_npz/preds_recon_DTC_lnn_v3a_pro_fold1.npz
-!results/_final_confirmed_20260705/source_data/geocfc_npz/preds_recon_DTC_lnn_v3a_pro_fold2.npz
 *.log
 .DS_Store

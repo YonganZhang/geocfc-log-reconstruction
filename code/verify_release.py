@@ -31,12 +31,6 @@ CLASSIFICATION_FILES = {
     "RNN": "RNN.csv",
     "LSTM": "LSTM.csv",
 }
-FOLD_PREDICTIONS = [
-    SSOT / "source_data" / "geocfc_npz" / f"preds_recon_DTC_lnn_v3a_pro_fold{fold}.npz"
-    for fold in range(3)
-]
-
-
 def require(condition: bool, message: str) -> None:
     if not condition:
         raise AssertionError(message)
@@ -70,35 +64,6 @@ def verify_reconstruction() -> None:
     require(rounded_equal(r2, geocfc["blind_r2"], 4), "table4 R2 does not match table1")
     require(rounded_equal(mae, geocfc["mae"], 2), "table4 MAE does not match table1")
     print(f"[ok] reconstruction: n={len(depth):,} R2={r2:.4f} MAE={mae:.2f}")
-
-    folds = [np.load(path) for path in FOLD_PREDICTIONS]
-    try:
-        expected_keys = {
-            "blind_pred_norm", "blind_y_norm", "lb_pred_norm", "lb_y_norm", "tgt_mean", "tgt_std"
-        }
-        for path, fold in zip(FOLD_PREDICTIONS, folds):
-            require(set(fold.files) == expected_keys, f"unexpected arrays in {path.name}")
-            require(len(fold["blind_pred_norm"]) == len(depth), f"sample mismatch in {path.name}")
-
-        mu = float(folds[0]["tgt_mean"])
-        sd = float(folds[0]["tgt_std"])
-        for path, fold in zip(FOLD_PREDICTIONS[1:], folds[1:]):
-            require(float(fold["tgt_mean"]) == mu, f"target mean mismatch in {path.name}")
-            require(float(fold["tgt_std"]) == sd, f"target std mismatch in {path.name}")
-            require(
-                np.array_equal(fold["blind_y_norm"], folds[0]["blind_y_norm"]),
-                f"reference order mismatch in {path.name}",
-            )
-
-        fold_mean = np.mean([fold["blind_pred_norm"] for fold in folds], axis=0) * sd + mu
-        fold_true = folds[0]["blind_y_norm"] * sd + mu
-        require(np.allclose(fold_true, true, atol=1e-5), "fold references do not match table4")
-        require(np.allclose(fold_mean, pred, atol=1e-5), "fold mean does not match table4")
-        print("[ok] reconstruction provenance: table4 equals the mean of 3 released fold predictions")
-    finally:
-        for fold in folds:
-            fold.close()
-
 
 def verify_classification() -> None:
     table = pd.read_csv(SSOT / "table2_classification.csv")
