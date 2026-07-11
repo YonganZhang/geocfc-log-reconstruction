@@ -27,7 +27,7 @@ linewidths = [1.4 if e == "black" else 0 for e in edges]
 ax_a.bar(x, df["blind_r2"], color=colors, edgecolor=edges, linewidth=linewidths, zorder=2)
 ax_a2 = ax_a.twinx()
 ax_a2.plot(x, df["mae"], color="#333333", marker="o", markersize=3.4, linewidth=0.9, zorder=3)
-ax_a.set_ylabel("Blind test R2")
+ax_a.set_ylabel(r"Blind-test $R^2$")
 ax_a2.set_ylabel("MAE", labelpad=7)
 ax_a.set_ylim(0.78, 0.87)
 ax_a2.set_ylim(7.2, 9.6)
@@ -68,8 +68,8 @@ for _, row in df.iterrows():
         ax_b.text(row["params_k"] + 9, row["blind_r2"] + 0.0008,
                   row["display"], fontsize=7)
 
-ax_b.set_xlabel("Parameters (x10^3)")
-ax_b.set_ylabel("Blind test R2", labelpad=6)
+ax_b.set_xlabel(r"Parameters ($10^3$)")
+ax_b.set_ylabel(r"Blind-test $R^2$", labelpad=6)
 ax_b.set_xlim(40, 690)
 ax_b.set_ylim(0.78, 0.87)
 ax_b.grid(alpha=0.25, linewidth=0.5)

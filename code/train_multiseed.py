@@ -5,9 +5,9 @@
 """
 from __future__ import annotations
 
-import json
+import os
 import subprocess
-import time
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -18,14 +18,43 @@ LOG_DIR.mkdir(exist_ok=True)
 
 def run_one(seed: int, gpu: int):
     log = LOG_DIR / f"multiseed_lnn_v3a_seed{seed}.log"
-    cmd = (
-        f"CUDA_VISIBLE_DEVICES={gpu} PYTHONUNBUFFERED=1 "
-        f"/mnt/data/yongan/envs/lnn-welllog/bin/python -u -m code.train_recon "
-        f"--model lnn_v3a --epochs 12 --batch-size 512 --seq-len 64 "
-        f"--tag seed{seed} --fold-id 0 --n-folds 3 "
-        f"--use-warmup --use-ema --use-quantile --seed {seed} > {log} 2>&1 &"
-    )
-    subprocess.Popen(cmd, shell=True, cwd=str(ROOT))
+    cmd = [
+        sys.executable,
+        "-u",
+        "-m",
+        "code.train_recon",
+        "--model",
+        "lnn_v3a",
+        "--epochs",
+        "12",
+        "--batch-size",
+        "512",
+        "--seq-len",
+        "64",
+        "--tag",
+        f"seed{seed}",
+        "--fold-id",
+        "0",
+        "--n-folds",
+        "3",
+        "--use-warmup",
+        "--use-ema",
+        "--use-quantile",
+        "--seed",
+        str(seed),
+    ]
+    env = os.environ.copy()
+    env["CUDA_VISIBLE_DEVICES"] = str(gpu)
+    env["PYTHONUNBUFFERED"] = "1"
+    with log.open("w") as stream:
+        subprocess.Popen(
+            cmd,
+            cwd=ROOT,
+            env=env,
+            stdout=stream,
+            stderr=subprocess.STDOUT,
+            start_new_session=True,
+        )
     return log
 
 
