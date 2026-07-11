@@ -27,7 +27,7 @@ ax_a.barh(y, ordered["params_k"], color=[MODEL_COLOR.get(m, ALIGN["neutral"]) fo
           edgecolor="black", linewidth=0.35)
 ax_a.set_yticks(y)
 ax_a.set_yticklabels(ordered["display"])
-ax_a.set_xlabel("Parameters (x10^3)")
+ax_a.set_xlabel(r"Parameters ($10^3$)")
 ax_a.grid(axis="x", alpha=0.24, linewidth=0.45)
 panel_label(ax_a, "a")
 
@@ -54,7 +54,7 @@ ax_c2.plot(x, [cls_triad.loc[d, "accuracy"] for d in triad["display"]],
            marker="s", color=ALIGN["attention"], linewidth=1.4, label="Accuracy")
 ax_c.set_xticks(x)
 ax_c.set_xticklabels(triad["display"], rotation=35, ha="right")
-ax_c.set_ylabel("Reconstruction R2", color=ALIGN["geocfc"])
+ax_c.set_ylabel(r"Reconstruction $R^2$", color=ALIGN["geocfc"])
 ax_c2.set_ylabel("Classification accuracy", color=ALIGN["attention"])
 ax_c.tick_params(axis="y", labelcolor=ALIGN["geocfc"])
 ax_c2.tick_params(axis="y", labelcolor=ALIGN["attention"])

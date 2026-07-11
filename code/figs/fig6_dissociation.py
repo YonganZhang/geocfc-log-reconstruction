@@ -22,7 +22,7 @@ ax_b = fig.add_subplot(gs[0, 1])
 ax_c = fig.add_subplot(gs[0, 2])
 
 for ax, df, metric, ylabel, letter in [
-    (ax_a, recon, "blind_r2", "Reconstruction R2", "a"),
+    (ax_a, recon, "blind_r2", r"Reconstruction $R^2$", "a"),
     (ax_b, cls, "accuracy", "Classification accuracy", "b"),
 ]:
     x = np.arange(len(df))
@@ -33,10 +33,9 @@ for ax, df, metric, ylabel, letter in [
     ax.set_xticklabels(df["display"], rotation=42, ha="right")
     ax.set_ylabel(ylabel)
     ax.grid(axis="y", alpha=0.24, linewidth=0.45)
-    if metric == "blind_r2":
-        ax.set_ylim(0.82, 0.865)
-    else:
-        ax.set_ylim(0.63, 0.715)
+    lo, hi = df[metric].min(), df[metric].max()
+    pad = (hi - lo) * 0.35
+    ax.set_ylim(lo - pad, hi + pad * 0.25)
     panel_label(ax, letter)
 
 triad = table1()[table1()["display"].isin(["GeoCfC", "GeoCfC-T", "LNN plain"])].copy()
@@ -45,7 +44,7 @@ x = np.arange(len(triad))
 ax_c.plot(x, triad["blind_r2"], marker="o", color=ALIGN["geocfc"], linewidth=1.6)
 ax_c.set_xticks(x)
 ax_c.set_xticklabels(triad["display"], rotation=35, ha="right")
-ax_c.set_ylabel("Reconstruction R2")
+ax_c.set_ylabel(r"Reconstruction $R^2$")
 ax_c.set_ylim(0.838, 0.858)
 ax_c.grid(axis="y", alpha=0.24, linewidth=0.45)
 panel_label(ax_c, "c")
